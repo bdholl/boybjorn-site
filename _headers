@@ -8,3 +8,7 @@
 # Press downloads save as files on phones instead of opening in a viewer
 /press/files/*
   Content-Disposition: attachment
+
+# Ad video files: not for search engines
+/media/*
+  X-Robots-Tag: noindex, nofollow
