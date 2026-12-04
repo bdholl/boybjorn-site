@@ -204,7 +204,16 @@
     <a id="main-btn" class="btn primary" data-track="river" href="https://open.spotify.com/track/5rWlknxzzJcQUFY12ChN91">Listen on Spotify</a>
   </section>
 
-  <section class="radio hidden" id="radio" aria-label="Boy Bjorn Radio"></section>
+  <section class="list" id="list">
+    <p class="lead">Join the email list for new songs and shows, plus a bonus: <em>From the Attic</em>, my voice memos from the attic studio. Some turn into songs, most don’t.</p>
+    <form class="signup" action="https://app.kit.com/forms/10198948/subscriptions" method="post">
+      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <label class="sr" for="list-email">Email address</label>
+      <input id="list-email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
+      <button class="btn" type="submit">Join the list</button>
+    </form>
+    <p class="form-msg hidden" id="form-msg" role="status"></p>
+  </section>
 
   <section class="section hidden" id="video-wrap">
     <p class="label">Watch</p>
@@ -236,16 +245,7 @@
     <a class="more hidden" id="merch-more" data-track="merch-store">Shop all merch</a>
   </section>
 
-  <section class="list" id="list">
-    <p class="lead">Join the email list for new songs and shows, plus a bonus: <em>From the Attic</em>, my voice memos from the attic studio. Some turn into songs, most don’t.</p>
-    <form class="signup" action="https://app.kit.com/forms/10198948/subscriptions" method="post">
-      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-      <label class="sr" for="list-email">Email address</label>
-      <input id="list-email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
-      <button class="btn" type="submit">Join the list</button>
-    </form>
-    <p class="form-msg hidden" id="form-msg" role="status"></p>
-  </section>
+  <section class="radio hidden" id="radio" aria-label="Boy Bjorn Radio"></section>
 
   <section class="section hidden" id="about-wrap">
     <p class="label">About</p>
