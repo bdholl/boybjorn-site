@@ -60,7 +60,7 @@
       songs.forEach(function(r){
         var album = (r.collectionName || '').replace(/ - (Single|EP)$/, ''), single = / - Single$/.test(r.collectionName || '');
         q.push({ title: r.trackName, sub: (single ? 'Single' : album) + ' · ' + (r.releaseDate || '').slice(0, 4), art: (r.artworkUrl100 || '').replace('100x100bb', '300x300bb'), src: r.previewUrl,
-                 links: [['Spotify', spotify(r.trackName), 'spotify'], ['Apple Music', r.trackViewUrl, 'apple']] });
+                 links: [['Spotify', (r.trackName === 'The River' && L.river && L.river !== '#') ? L.river : spotify(r.trackName), 'spotify'], ['Apple Music', r.trackViewUrl, 'apple']] });
       });
     })
     .catch(function(){})

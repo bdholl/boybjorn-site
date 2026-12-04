@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boy Bjorn</title>
-<meta name="description" content="Folk songs from Milwaukee. New song The River, out December 4.">
+<meta name="description" content="Folk songs from Milwaukee. New song The River, out now.">
 <meta property="og:title" content="Boy Bjorn">
-<meta property="og:description" content="Folk songs from Milwaukee. The River, out December 4.">
+<meta property="og:description" content="Folk songs from Milwaukee. The River, out now.">
 <meta property="og:image" content="https://boybjorn.com/cover.jpg">
 <meta property="og:url" content="https://boybjorn.com">
 <meta name="twitter:card" content="summary_large_image">
@@ -133,7 +133,7 @@
     RELEASE: "2026-12-04T00:00:00-06:00",
     LINKS: {
       presave:  "https://distrokid.com/hyperfollow/boybjorn/the-river", // DistroKid HyperFollow link for The River
-      river:    "#",                                   // Spotify link to The River (live on Dec 4)
+      river:    "https://open.spotify.com/track/5rWlknxzzJcQUFY12ChN91", // The River on Spotify
       spotify:  "https://open.spotify.com/artist/2qfpz8vJJMRopufkA7RjOU",
       apple:    "https://music.apple.com/us/artist/boy-bjorn/1254162109",
       amazon:   "https://music.amazon.com/artists/B073SJ7P5S/boy-bjorn",
@@ -200,9 +200,8 @@
     <div class="cover-fallback">The River</div>
     <div class="meta">
       <h2>The River</h2>
-      <span id="status">Out Dec 4</span>
     </div>
-    <a id="main-btn" class="btn primary" data-track="presave" href="#">Pre-save on Spotify</a>
+    <a id="main-btn" class="btn primary" data-track="river" href="https://open.spotify.com/track/5rWlknxzzJcQUFY12ChN91">Listen on Spotify</a>
   </section>
 
   <section class="radio hidden" id="radio" aria-label="Boy Bjorn Radio"></section>
@@ -276,16 +275,8 @@
 <script>
 (function(){
   var L = BB.LINKS, out = new Date() >= new Date(BB.RELEASE);
-  // Main button: pre-save before release, listen after
-  var main = document.getElementById('main-btn');
-  if (out) {
-    main.textContent = 'Listen to The River';
-    main.href = (L.river && L.river !== '#') ? L.river : L.spotify;
-    main.dataset.track = 'river';
-    document.getElementById('status').textContent = 'Out now';
-  } else {
-    main.href = (L.presave && L.presave !== '#') ? L.presave : L.spotify;
-  }
+  // Main button: The River on Spotify
+  document.getElementById('main-btn').href = (L.river && L.river !== '#') ? L.river : L.spotify;
   // Fill links, hide any that are empty
   document.querySelectorAll('[data-key]').forEach(function(a){
     var url = L[a.dataset.key];
