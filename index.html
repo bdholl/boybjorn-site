@@ -378,11 +378,11 @@
       .then(function(j){
         if (j.status === 'success') {
           done("You're in. Check your inbox to confirm.");
-          if (window.fbq) fbq('track', 'Lead');
+          if (window.fbq) { fbq('track', 'Lead'); fbq('track', 'CompleteRegistration'); }
         } else if (j.status === 'quarantined' && j.url) {
           // Kit wants a quick human check for this signup
           done('One more step: '); var a = el('a', null, 'confirm you’re not a robot'); ext(a, j.url); msg.appendChild(a); msg.appendChild(document.createTextNode('.'));
-          if (window.fbq) fbq('track', 'Lead');
+          if (window.fbq) { fbq('track', 'Lead'); fbq('track', 'CompleteRegistration'); }
         } else {
           throw new Error((j.errors && j.errors.messages && j.errors.messages[0]) || 'error');
         }
